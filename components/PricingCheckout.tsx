@@ -94,11 +94,11 @@ export function PricingCheckout() {
         <ul className="mt-7 space-y-3.5 text-sm text-white/85">
           {[
             "Full iPresenter Windows installer unlocked after purchase",
-            "Live Listen, Accent Boost, Bible, Songs & 4K NDI streaming included",
+            "NVIDIA Parakeet offline speech, read-along & voice commands included",
             "Authenticate inside the desktop app with your registered email & password",
             `Up to ${MAX_DEVICES} Windows computers per paid account`,
             "Email alerts & direct update downloads when new versions ship",
-            "100% offline during services — zero subscriptions",
+            "8 interface languages, light/dark themes & EasyWorship .ewb / Songs.db import",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2.5">
               <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/25 text-cyan-300">
@@ -432,7 +432,7 @@ export function PricingCheckout() {
               {downloadStarted && (
                 <div className="rounded-2xl border border-blue-400/35 bg-black/60 p-4 text-xs leading-relaxed text-blue-100">
                   <p className="font-bold text-white">
-                    Installer download ready (`iPresenter-Setup.exe`)
+                    Installer download ready (`iPresenter-Setup-1.3.0.exe`)
                   </p>
                   <p className="mt-1">
                     After installing on your Windows laptop, open iPresenter and sign in with{" "}

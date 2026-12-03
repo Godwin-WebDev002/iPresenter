@@ -1,15 +1,15 @@
-export const APP_VERSION = "1.1.0";
+export const APP_VERSION = "1.3.0";
 export const ONE_TIME_PRICE_USD = 100;
 export const MAX_DEVICES = 2;
 
 export const HERO_COPY = {
   headline: "Say the verse. See the verse.",
   subheadline:
-    "iPresenter listens to your service and projects scriptures, quotes, Bible stories and songs automatically — offline, on the screens and streams you already use.",
+    "iPresenter listens to your service and projects scriptures, quotes, Bible stories and songs automatically — then follows along as they are read and sung. Offline, on the screens and streams you already use.",
   oneLiner:
-    "iPresenter projects the Bible verse or song the moment it is spoken or sung, with no typing, no searching and no internet.",
+    "iPresenter projects the Bible verse or song the moment it is spoken or sung, follows along as it is read or sung, and needs no typing and no internet.",
   elevatorPitch:
-    'In most churches, a volunteer races to type in every verse the preacher calls out, so the screen lags behind the sermon. iPresenter listens to the pulpit. When the pastor says "Romans 8:28", quotes a verse from memory, paraphrases it, or mentions "David and Goliath", the right passage goes on screen in seconds. When the worship team starts a song, it finds the song and follows along slide by slide. It does all this on the church laptop, fully offline, and it opens the Bibles and songs you already have from EasyWorship.',
+    'In most churches a volunteer races to type every verse the preacher calls out, so the screen lags behind the sermon. iPresenter listens to the pulpit. When the pastor says "Romans 8:28", quotes a verse from memory, paraphrases it, or mentions "David and Goliath", the right passage goes on screen in seconds. As the passage is read aloud, the screen moves to the next verse by itself; "next verse" and "previous verse" work by voice. When the worship team sings, iPresenter finds the song and follows it line by line, and jumps straight to "verse 4" or "the chorus" when the leader calls it. It runs on the church laptop, fully offline, understands Nigerian English and Pidgin, and opens the Bibles and songs you already have from EasyWorship.',
 } as const;
 
 export interface FeatureGroup {
@@ -30,65 +30,83 @@ export interface FeatureGroup {
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     id: "live-listen",
-    title: "Live Listen",
+    title: "Live Listen (automatic, offline)",
     summary:
-      "Speech recognition runs locally on your church Windows laptop. No internet required, and zero audio ever leaves the building.",
+      "Powered by NVIDIA Parakeet running locally on your Windows PC. Recognises 25 languages automatically with zero audio leaving the building.",
     screenshot: {
       src: "/images/screenshot-live-listen.png",
-      alt: "iPresenter Live Listen workspace with dual-model accent boost and detections log",
+      alt: "iPresenter Live Listen workspace with speech engine and detections log",
       caption:
-        "Live Listen workspace with microphone selection, detection mode, dual-model Accent Boost, live transcript, and detections log.",
+        "Live Listen workspace with microphone selection, detection mode, speech engine controls, live transcript, and detections log.",
     },
     bullets: [
       {
-        title: "Spoken references",
+        title: "Powered by NVIDIA Parakeet & Moonshine",
         description:
-          'Recognises "John 3:16", "First Corinthians chapter thirteen verse four to seven", "Psalm 23", and verse ranges — projecting them in seconds.',
+          "Choose NVIDIA Parakeet (default, recognises 25 languages automatically, loads in ~4s and transcribes ~8x faster than real time) or Moonshine (lightweight English engine for older PCs).",
       },
       {
-        title: "Quotes from memory",
+        title: "Multilingual spoken references",
         description:
-          "Matches verses quoted from memory even with no book or chapter announced, scanning multiple Bible versions simultaneously.",
+          'Recognises "John 3:16", "First Corinthians chapter thirteen verse four to seven", "Psalm 23", and ranges in English, French, Spanish, and Portuguese — plus book names of any imported Bible (e.g. Yorùbá).',
       },
       {
-        title: "Paraphrases",
+        title: "Quotes & paraphrases",
         description:
-          '"God loved the world so much he gave his only son" automatically surfaces and projects John 3:16.',
+          'Verses quoted from memory are matched across multiple Bible versions at once. Paraphrases like "God loved the world so much he gave his only son" put John 3:16 on screen.',
       },
       {
         title: "About 145 Bible stories",
         description:
-          'Detects story mentions by name — from "David and Goliath" and "the prodigal son" to "Paul and Silas in prison".',
+          'Detects well-known stories by name — from "David and Goliath" and "the prodigal son" to "Paul and Silas in prison".',
       },
       {
-        title: "Songs being sung",
+        title: "Nigerian English, Pidgin & sound-alike matching",
         description:
-          "Finds the song in your library and auto-advances slides as worship leaders move through verses and choruses.",
+          'Understands Pidgin phrasing ("make una open una Bible go John 3:16") and matches misheard names by sound: "Havakuk" → Habakkuk, "Gulad" → Goliath, "alabaska box" → the alabaster jar.',
       },
       {
-        title: "Follow-along scripture reading",
+        title: "Three operator modes & audio rehearsal",
         description:
-          "While a passage is being read aloud, the live slide moves automatically to the verse currently being spoken.",
+          "Project immediately, send to Preview for approval, or show a suggestion card only. Includes a one-click detection log and recorded sermon file testing.",
+      },
+    ],
+  },
+  {
+    id: "follow-along",
+    title: "Follow-along and voice commands",
+    summary:
+      "Hands-free progression for both preaching and worship: iPresenter tracks the spoken words and responds to natural voice cues.",
+    bullets: [
+      {
+        title: "Verse-by-verse read-along",
+        description:
+          "As a passage is read aloud, iPresenter tracks word by word and moves to the next verse the moment the current verse finishes, continuing through the chapter.",
       },
       {
-        title: "Accent boost (dual models)",
+        title: "Line-by-line song follow-along",
         description:
-          'Two speech models listen side by side (US and Indian/international English). Mishearings like "John tree sixteen" or "Romance eight twenty-eighth" are corrected automatically.',
+          "Finds the song from heard lyrics, follows the singers line by line, and advances to the next slide as soon as the last line is sung.",
       },
       {
-        title: "Three operator modes",
+        title: '"Next verse" & "previous verse" by voice',
         description:
-          "Choose to project immediately to Live, send to Preview for operator approval, or show a non-intrusive suggestion card only.",
+          'Say "next verse", "previous verse", or simply "next" / "previous" to step through slides. Ordinary sermon phrases like "next week" will not trigger it.',
       },
       {
-        title: "Detection log & audio rehearsal",
+        title: '"Look at verse 20"',
         description:
-          "Every detection is logged with one-click Preview and Live buttons. Test and tune settings offline using any recorded sermon audio file.",
+          "Jump directly to any verse number in the currently projected chapter just by speaking it.",
+      },
+      {
+        title: "Hymn & song sections by name",
+        description:
+          'When the worship leader calls "verse 4", "chorus", "bridge", or "prechorus", that section goes on screen at once.',
       },
       {
         title: "Private by design",
         description:
-          "All speech processing stays strictly on the church computer itself; no sermon audio is uploaded anywhere.",
+          "Every speech model and voice command runs strictly on your church laptop — no audio ever leaves the building.",
       },
     ],
   },
@@ -96,7 +114,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     id: "bible",
     title: "Bible",
     summary:
-      "Keep your existing Bible library when switching, display translations side by side, or look up verses in milliseconds.",
+      "King James Version built in, plus seamless import for Bibles you are licensed to use.",
     bullets: [
       {
         title: "King James Version built in",
@@ -104,24 +122,14 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           "Ready out of the box from first launch with complete Old and New Testament text.",
       },
       {
-        title: "EasyWorship .ewb & XML/JSON import",
+        title: "EasyWorship .ewb, XML & JSON import",
         description:
-          "Imports EasyWorship .ewb Bibles (EasyWorship 6/7 and older formats), plus Zefania/OpenSong XML and JSON. Tested with 15 versions, including Yoruba.",
+          "Imports EasyWorship .ewb Bibles (6/7 and older formats), Zefania/OpenSong XML, and JSON. Verified across 15 versions including AMP, NIV, NKJV, NLT, ESV, MSG, TPT, and Yorùbá.",
       },
       {
-        title: "Parallel display",
+        title: "Parallel display & typed lookup",
         description:
-          "Show two Bible versions side by side on a single slide for bilingual or study congregations.",
-      },
-      {
-        title: "Fast typed lookup & search",
-        description:
-          'Type "jn 3:16-18", "1 cor 13", "ps 23", or run full-text keyword searches across your entire Bible library.',
-      },
-      {
-        title: "Flexible slide formatting",
-        description:
-          "Control verses-per-slide, toggle verse numbers, and display a clean reference line on screen.",
+          'Show two Bible versions side by side, type fast lookups ("jn 3:16-18", "1 cor 13"), run keyword searches, and customize verses-per-slide and verse numbers.',
       },
     ],
   },
@@ -129,22 +137,17 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     id: "songs",
     title: "Songs",
     summary:
-      "Bring over years of church song databases in one import and edit sections in a colour-coded layout EasyWorship users already know.",
+      "Bring over your entire worship database and edit song structures in a familiar layout.",
     bullets: [
       {
-        title: "Direct EasyWorship Songs.db import",
+        title: "Direct EasyWorship Songs.db + SongWords.db import",
         description:
-          "Imports the EasyWorship song database (Songs.db), plus plain text, OpenLyrics XML, and RTF files.",
+          "Imports the EasyWorship song database (Songs.db + SongWords.db), plus plain text, OpenLyrics XML, and RTF files.",
       },
       {
-        title: "Colour-coded song editor",
+        title: "Structured song editor",
         description:
-          "Label Verse, Chorus, Bridge, Pre-Chorus, and Tag sections with familiar EasyWorship-style colour coding.",
-      },
-      {
-        title: "Automatic slide splitting & footers",
-        description:
-          "Long sections split automatically into readable slides with optional title, author, copyright, and CCLI footers.",
+          "Label Verse, Chorus, Bridge, Pre-Chorus, and Tag sections with automatic slide splitting and optional title, author, and CCLI footers.",
       },
       {
         title: "Instant library search",
@@ -166,19 +169,14 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     },
     bullets: [
       {
-        title: "Main projector output",
+        title: "Main projector & stage display",
         description:
-          "Full-screen output on any connected HDMI, DisplayPort, or wireless display.",
-      },
-      {
-        title: "Stage display (confidence monitor)",
-        description:
-          "Dedicated second screen showing current slide, next slide, clock, countdown timer, and private stage messages for speakers.",
+          "Full-screen projector output plus a dedicated confidence monitor on a second screen (current slide, next slide, clock, timer, and private stage message).",
       },
       {
         title: "NDI output for OBS, vMix & Wirecast",
         description:
-          "Broadcast at 720p, 1080p, or 4K (25–60 fps) with optional transparent background for clean lower thirds (requires free NDI Runtime).",
+          "Broadcast at 720p, 1080p, or 4K (25–60 fps) with an optional transparent background for clean lower thirds (requires free NDI Runtime).",
       },
       {
         title: "Instant output controls",
@@ -188,10 +186,10 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    id: "design-themes",
-    title: "Design and themes",
+    id: "design-appearance",
+    title: "Design, flow & languages",
     summary:
-      "Style every scripture, lyric, and livestream lower third with full control over backgrounds, typography, and motion.",
+      "Customise slides and the app itself — with light/dark appearance, 8 interface languages, and offline updates.",
     screenshot: {
       src: "/images/screenshot-themes.png",
       alt: "iPresenter Themes editor showing built-in themes including iPresenter Blue, Motion Aurora, and Lower Third",
@@ -200,47 +198,19 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     },
     bullets: [
       {
-        title: "Rich theme editor",
+        title: "Theme editor & app appearance",
         description:
-          "Choose solid, gradient, animated motion, image, or video backgrounds with live background overrides at any time.",
+          "Colour, gradient, animated motion, image, or video backgrounds with auto-fit text and lower-third streaming themes — plus Light and Dark app themes following Windows.",
       },
       {
-        title: "Auto-fitting typography",
+        title: "EasyWorship-style service flow",
         description:
-          "Configure font, size, colour, outline, shadow, alignment, margins, and transitions — text auto-fits the screen cleanly.",
+          "Drag-and-drop Schedule / Preview / Live layout saved as files, Enter or double-click straight to Live, Media library, timers, and scrolling alerts.",
       },
       {
-        title: "Per-category default themes",
+        title: "8 interface languages & profiles",
         description:
-          "Assign separate default themes for songs, scripture, presentations, and media, plus built-in lower-third stream themes.",
-      },
-    ],
-  },
-  {
-    id: "service-flow",
-    title: "Service flow, profiles & reliability",
-    summary:
-      "Built for Sunday mornings with zero internet dependency, familiar shortcuts, and one-click service profiles.",
-    bullets: [
-      {
-        title: "Schedule / Preview / Live layout",
-        description:
-          "Drag-and-drop schedules saved as files where the next item cues automatically for seamless transitions.",
-      },
-      {
-        title: "Media, timers & nursery alerts",
-        description:
-          "Built-in media library (images, videos, audio), announcement slides, countdown/stopwatch/clock timers, and scrolling or static alert banners with auto-hide.",
-      },
-      {
-        title: "Keyboard driven",
-        description:
-          "Arrow keys, Space, Enter, number keys, and fast shortcuts for every live action.",
-      },
-      {
-        title: "Profiles & offline updates",
-        description:
-          "Save and export full configurations (screens, NDI, listening options, themes, timers). Built-in updates keep all songs, Bibles, and settings — plus 'install from file' for offline churches.",
+          'Menus and UI available in English, Français, Español, Português, Yorùbá, Igbo, Hausa, and Naijá (Pidgin). Exportable profiles and "install from file" offline updates.',
       },
     ],
   },
@@ -250,60 +220,60 @@ export const WHY_BUY_REASONS = [
   {
     number: "01",
     title: "The screen keeps pace with the preacher.",
-    body: "Verses appear seconds after they are spoken, so the congregation reads along instead of waiting.",
+    body: "Verses appear seconds after they are spoken.",
   },
   {
     number: "02",
-    title: "Any volunteer can run it.",
-    body: "A new or nervous operator no longer needs to know where every book is or type fast under pressure.",
+    title: "It follows along.",
+    body: "As a passage is read, the next verse appears on its own; songs move line by line with the singers.",
   },
   {
     number: "03",
-    title: "It catches what typing misses.",
-    body: "Verses quoted from memory, paraphrases and story mentions get projected too, not just announced references.",
+    title: "Hands-free control.",
+    body: '"Next verse", "previous verse", "verse 4" and "chorus" work by voice.',
   },
   {
     number: "04",
-    title: "Switching costs almost nothing.",
-    body: "Your EasyWorship Bibles and song library import directly, and the layout feels familiar from day one.",
+    title: "Any volunteer can run it.",
+    body: "No need to know where every book is or type fast under pressure.",
   },
   {
     number: "05",
-    title: "Ready for streaming.",
-    body: "NDI output with transparent lower thirds sends scripture and lyrics straight into OBS or vMix for online viewers.",
+    title: "It catches what typing misses.",
+    body: "Quotes from memory, paraphrases and story mentions get projected too.",
   },
   {
     number: "06",
-    title: "Works where the internet doesn't.",
-    body: "Everything, including listening, runs offline, so power cuts to the router or weak connections never stop the service.",
+    title: "Built for real accents.",
+    body: "Nigerian English, Pidgin and misheard names are understood.",
   },
   {
     number: "07",
-    title: "Private.",
-    body: "No sermon audio is uploaded anywhere.",
+    title: "Switching costs almost nothing.",
+    body: "EasyWorship Bibles and songs import directly, in a familiar layout.",
   },
   {
     number: "08",
-    title: "Built for real accents.",
-    body: "Two speech models and mishearing correction handle a wider range of English accents than a single model.",
+    title: "Ready for streaming.",
+    body: "NDI with transparent lower thirds sends scripture and lyrics to OBS or vMix.",
   },
   {
     number: "09",
-    title: "Set up once, switch in one click.",
-    body: "Profiles store each service's or operator's full configuration.",
+    title: "Works offline & stays private.",
+    body: "Works where the internet doesn't, and no sermon audio is uploaded anywhere.",
   },
   {
     number: "10",
-    title: "It keeps improving.",
-    body: "Updates install over the existing version without losing songs, Bibles or settings.",
+    title: "In your language.",
+    body: "Eight interface languages, light or dark themes, saved profiles, and updates that keep your library.",
   },
 ];
 
 export const WHO_ITS_FOR = [
-  "Churches of any size running Windows, especially those whose preachers call out many scriptures or quote freely.",
-  "Small teams and volunteer-run media desks that need the screen to keep up without an expert operator.",
-  "Current EasyWorship users who want listening features without rebuilding their Bible and song libraries.",
-  "Churches that livestream and need scripture and lyrics as clean NDI overlays.",
-  "Ministries with unreliable internet or power, where offline operation matters.",
-  "Conferences, crusades and Bible studies, where speakers move quickly between passages.",
+  "Churches of any size running Windows, especially where preachers call out many scriptures or quote freely.",
+  "Volunteer-run media desks that need the screen to keep up without an expert operator.",
+  "Current EasyWorship users who want listening features without rebuilding their libraries.",
+  "Churches that livestream and need scripture and lyrics as NDI overlays.",
+  "Ministries with unreliable internet or power.",
+  "Conferences, crusades and Bible studies where speakers move quickly between passages.",
 ];

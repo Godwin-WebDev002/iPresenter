@@ -189,7 +189,7 @@ export function AccountPortal() {
 
             {downloadTriggered && (
               <div className="mt-5 rounded-2xl border border-blue-400/35 bg-black/60 p-4 text-xs text-blue-100">
-                Download queued (`iPresenter-Setup.exe`). Remember to sign into the Windows
+                Download queued (`iPresenter-Setup-${APP_VERSION}.exe`). Remember to sign into the Windows
                 app using <strong className="text-white">{user.email}</strong> and your
                 registered password.
               </div>

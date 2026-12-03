@@ -27,40 +27,40 @@ import {
 
 const HERO_CUES = [
   {
-    spoken: '"Turn to Romans 8:28..."',
-    projectedTitle: "Romans 8:28 · KJV",
-    projectedSnippet: "And we know that all things work together for good...",
+    spoken: '"Turn to the book of Havakuk, chapter 3, verse 2..."',
+    projectedTitle: "Habakkuk 3:2 · Sound-Alike Match",
+    projectedSnippet: "O LORD, I have heard thy speech, and was afraid...",
   },
   {
-    spoken: '"John tree sixteen reminds us..."',
-    projectedTitle: "John 3:16 · Accent Boost",
+    spoken: '"Make una open una Bible go John 3:16..."',
+    projectedTitle: "John 3:16 · Nigerian Pidgin",
     projectedSnippet: "For God so loved the world, that he gave his only begotten Son...",
   },
   {
-    spoken: '"Remember David and Goliath..."',
-    projectedTitle: "1 Samuel 17:45 · Story Match",
-    projectedSnippet: "I come to thee in the name of the LORD of hosts...",
+    spoken: '"The story where David killed Gulad..."',
+    projectedTitle: "1 Samuel 17 · Story Match",
+    projectedSnippet: "So David prevailed over the Philistine with a sling and with a stone...",
   },
   {
-    spoken: "♪ Morning light is rising on the hills ♪",
-    projectedTitle: "Morning Light · Verse 1",
-    projectedSnippet: "Every heart awakens, every soul is still...",
+    spoken: '"Next verse" · Verse-by-verse read-along',
+    projectedTitle: "John 3:17 · Voice Command",
+    projectedSnippet: "For God sent not his Son into the world to condemn the world...",
   },
 ];
 
 const WAVE_BARS = [28, 52, 74, 44, 88, 62, 95, 48, 80, 56, 70, 38, 64, 42, 78, 50];
 
 const MARQUEE_ITEMS = [
-  "Spoken References",
-  "Memory Quotes",
-  "Paraphrases",
+  "NVIDIA Parakeet Offline",
+  "Verse-by-Verse Read-Along",
+  "Line-by-Line Song Follow",
+  'Voice Commands ("Next Verse")',
+  "Nigerian English & Pidgin",
+  "Sound-Alike Name Matching",
   "145+ Bible Stories",
-  "Song Follow-Along",
-  "Accent Boost Dual-Model",
   "EasyWorship .ewb & Songs.db",
   "4K NDI Lower Thirds",
-  "Stage Confidence Display",
-  "100% Offline & Private",
+  "8 Interface Languages",
 ];
 
 const THEME_SWATCHES = [
@@ -293,7 +293,7 @@ export function HomeContent() {
           </Reveal>
 
           <StaggerGrid className="mt-12 grid gap-6 lg:grid-cols-12">
-            {/* Bento 1: Accent Boost (7 cols) */}
+            {/* Bento 1: NVIDIA Parakeet & Sound-Alike (7 cols) */}
             <SpotlightCard
               glowColor="rgba(59, 130, 246, 0.24)"
               className="rounded-3xl p-7 lg:col-span-7"
@@ -301,26 +301,26 @@ export function HomeContent() {
               <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
                 <div className="max-w-md">
                   <h3 className="font-display text-2xl font-bold text-white">
-                    Dual-Model Accent Boost
+                    NVIDIA Parakeet &amp; Pidgin Understanding
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-white/75">
-                    Two speech recognition models listen side by side (US and
-                    Indian/international English). Mishearings like{" "}
-                    <span className="text-cyan-300">&ldquo;John tree sixteen&rdquo;</span> or{" "}
-                    <span className="text-cyan-300">&ldquo;Romance eight twenty-eighth&rdquo;</span>{" "}
-                    resolve accurately offline.
+                    Recognises 25 languages automatically, understands Nigerian English and
+                    Pidgin, and matches misheard names by sound —{" "}
+                    <span className="text-cyan-300">&ldquo;Havakuk&rdquo;</span> → Habakkuk,{" "}
+                    <span className="text-cyan-300">&ldquo;Gulad&rdquo;</span> → Goliath,{" "}
+                    <span className="text-cyan-300">&ldquo;alabaska box&rdquo;</span> → Alabaster jar.
                   </p>
                 </div>
                 <div className="shrink-0 rounded-2xl border border-white/10 bg-black/70 p-4 font-mono text-xs">
-                  <p className="text-white/50">Model A · US English</p>
-                  <p className="mt-1 text-white/50">Model B · International</p>
-                  <p className="mt-3 font-bold text-cyan-300">✓ Matched: John 3:16</p>
+                  <p className="text-white/50">Engine · NVIDIA Parakeet</p>
+                  <p className="mt-1 text-white/50">Fallback · Moonshine</p>
+                  <p className="mt-3 font-bold text-cyan-300">✓ ~8x real-time speed</p>
                 </div>
               </div>
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 {[
-                  "Spoken references",
-                  "Memory quotes & paraphrases",
+                  "Verse-by-verse read-along",
+                  '"Next verse" & "Look at verse 20"',
                   "~145 Bible stories",
                 ].map((tag) => (
                   <div
@@ -382,12 +382,13 @@ export function HomeContent() {
               className="rounded-3xl p-7 lg:col-span-5"
             >
               <h3 className="font-display text-2xl font-bold text-white">
-                Instant EasyWorship Import
+                Songs.db + Voice Section Jumps
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-white/75">
-                Open your existing <code className="text-cyan-300">.ewb</code> Bibles and{" "}
-                <code className="text-cyan-300">Songs.db</code> immediately, with familiar
-                colour-coded song sections and automatic live song follow-along.
+                Import <code className="text-cyan-300">.ewb</code> Bibles and{" "}
+                <code className="text-cyan-300">Songs.db + SongWords.db</code>. Follows singers
+                line by line and jumps to <span className="text-cyan-300">&ldquo;verse 4&rdquo;</span>{" "}
+                or <span className="text-cyan-300">&ldquo;chorus&rdquo;</span> when called.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {[
